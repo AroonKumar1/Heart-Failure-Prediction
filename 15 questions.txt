@@ -1,0 +1,76 @@
+1.What is the shape of the dataset?
+print(f"The shape of the dataset is: {data.shape}")
+
+
+2.How many unique values are there in the 'HeartDisease' column?
+unique_heart_disease_values = data['HeartDisease'].nunique()
+print(f"There are {unique_heart_disease_values} unique values in the 'HeartDisease' column.")
+
+
+3.What is the information about the first five rows in the dataset?
+print(data.head())
+
+
+4.How many duplicate rows are present in the dataset?
+missing_values_per_column = data.isna().sum()
+print(f"Missing values per column:\n{missing_values_per_column}")
+
+
+5.What is the count of missing values in each column?
+missing_values_per_column = data.isna().sum()
+print(f"Missing values per column:\n{missing_values_per_column}")
+
+
+6.What is the data type of each column in df1?
+print(df1.dtypes)
+
+
+7.Show the summary statistics of numerical columns in df1.
+print(df1.describe())
+
+
+8.What is the count of individuals with RestingBP value as 0 in df1?
+zero_RestingBP_count = df1[df1['RestingBP'] == 0].shape[0]
+print(f"The count of individuals with RestingBP as 0 is: {zero_RestingBP_count}")
+
+
+9.How many missing values are there in the concatenated dataframe df?
+missing_values_df = df.isna().sum()
+print(f"Missing values in the concatenated dataframe:\n{missing_values_df}")
+
+
+10.How does the distribution of 'HeartDisease' values look in a pie chart?
+count_heart_disease_values = data['HeartDisease'].value_counts()
+plt.pie(count_heart_disease_values, labels=['1', '0'], autopct='%.0f%%', colors=['tan', 'navajowhite'])
+plt.title('Distribution of HeartDisease')
+plt.show()
+
+
+11.What is the correlation matrix of numerical columns in df1?
+correlation_matrix_df1 = df1.corr()
+print(correlation_matrix_df1)
+
+
+12.What is the distribution of 'Sex' values in df?
+sex_distribution = df['Sex'].value_counts()
+print(sex_distribution)
+
+
+13.Show the kernel density estimation plots for numerical features in df3.
+for col in df3.columns[:-1]:
+    sns.kdeplot(data=df, hue='HeartDisease', fill=True, x=col, legend=False)
+    plt.title(f'KDE Plot for {col}')
+    plt.show()
+
+
+14.Display count plots for categorical columns in df2.
+for col in df2.columns[:-1]:
+    sns.countplot(data=df, hue='HeartDisease', x=col, palette=['tan', 'navajowhite'])
+    plt.title(f'Count Plot for {col}')
+    plt.show()
+
+
+15.Visualize the relation between 'Age' and 'MaxHR' with 'HeartDisease' as hue in a scatterplot.
+sns.scatterplot(x='Age', y='MaxHR', data=df, hue='HeartDisease', palette=['lightgray', 'navajowhite'])
+plt.title('Age vs MaxHR with HeartDisease')
+plt.show()
